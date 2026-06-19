@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TodoApp</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <h1>Todo Lists</h1>
+      </header>
+
+      <section class="list-creator" aria-labelledby="list-creator-label">
+        <div class="section-title" id="list-creator-label">New list</div>
+        <label class="input-label" for="new-list-title">Title</label>
+        <div class="input-row">
+          <input id="new-list-title" type="text" placeholder="List name" autocomplete="off">
+          <button id="create-list-btn" type="button">Create</button>
+        </div>
+        <p id="list-error" class="form-error" role="status" aria-live="polite"></p>
+        <p class="hint">Enter a list name and click Create.</p>
+      </section>
+
+      <section class="list-panel" aria-labelledby="lists-label">
+        <div class="section-title" id="lists-label">Your lists</div>
+        <ul id="todo-lists" class="list-group"></ul>
+      </section>
+    </aside>
+
+    <main class="main-panel">
+      <header class="main-header">
+        <div class="list-summary">
+          <h2 id="active-list-title">Select or create a todo list</h2>
+          <p id="active-list-meta">Your tasks will appear here when a list is selected.</p>
+        </div>
+        <div class="header-actions">
+          <button id="rename-list-btn" type="button" disabled>Rename list</button>
+          <button id="delete-list-btn" type="button" disabled>Delete list</button>
+        </div>
+      </header>
+
+      <div id="global-error" class="global-error" role="alert" aria-live="assertive"></div>
+      <section class="item-creator" aria-labelledby="item-creator-label">
+        <div class="section-title" id="item-creator-label">Add item</div>
+        <label class="input-label" for="new-item-title">Title</label>
+        <input id="new-item-title" type="text" placeholder="Item title" autocomplete="off" disabled>
+        <label class="input-label" for="new-item-description">Description</label>
+        <textarea id="new-item-description" rows="2" placeholder="Optional description" disabled></textarea>
+        <button id="add-item-btn" type="button" disabled>Add item</button>
+        <p id="item-error" class="form-error" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="items-panel" aria-labelledby="items-label">
+        <div class="section-title" id="items-label">Todo items</div>
+        <ul id="todo-items" class="item-list"></ul>
+        <div id="empty-state" class="empty-state">No items yet. Add one to get started.</div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
